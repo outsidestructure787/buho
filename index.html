@@ -48,6 +48,7 @@ h2{font-size:20px;margin:26px 0 10px;font-weight:800}
 .run{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:20px;color:var(--on);margin-bottom:10px}
 .run.sleep{background:var(--sl)}.run.feed{background:var(--fd)}
 .run small{display:block;font-size:14px;opacity:.9}
+.run .warnline{font-weight:800;opacity:1;margin-top:2px}
 .run b{font-size:clamp(28px,8vw,40px);font-variant-numeric:tabular-nums;line-height:1.05;display:block;font-weight:800}
 .run .stop{margin-left:auto;background:color-mix(in srgb,var(--on) 22%,transparent);border:0;border-radius:14px;padding:12px 16px;font-weight:800;color:inherit;min-height:52px;flex:none}
 .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 14px}
@@ -208,7 +209,7 @@ input,select,textarea{display:block;width:100%;margin-top:5px;font:inherit;font-
 <script>
 'use strict';
 {
-const VERSION='0.5.3';
+const VERSION='0.5.4';
 
 /* ================= Textos (i18n) =================
    Para traducir la app basta con añadir otro diccionario con las mismas claves.
@@ -225,11 +226,11 @@ const STR={es:{
   tSleep:'Sueño',tFeed:'Toma',tDiaper:'Pañal',tOther:'Otro',tConfig:'Ajustes',
   sleeping:'Durmiendo',sleep:'Sueño',bottle:'Biberón',formula:'fórmula',breastMilk:'materna',pump:'Sacaleches',breast:'Pecho',
   peeAndPoo:'Pis y caca',poo:'Caca',pee:'Pis',
-  sleepingSince:'Durmiendo desde las {t}',wakes:'Despierta',since:'desde las {t}',finish:'Terminar',
+  sleepingSince:'Durmiendo desde las {t}',sleepingSinceDay:'Durmiendo desde {d} a las {t}',wakes:'Despierta',since:'desde las {t}',finish:'Terminar',
   lastFeed:'Última toma',now:'Ahora',at:'a las {t}',next:'Toca: {s}',asleep:'Dormido',awake:'Despierto',lastDiaper:'Último pañal',
   btnSleep:'Se duerme',btnWake:'Se despierta',btnL:'Pecho izq.',btnR:'Pecho der.',btnFeed:'Lactancia',btnDiaper:'Pañal',btnNotes:'Anotaciones',btnPast:'Registrar algo pasado',
   endL:'Terminar izq.',endR:'Terminar der.',inProgress:'{s} · en curso',pickMilk:'¿Qué leche?',pickDiaper:'¿Qué hay en el pañal?',pickFeed:'¿Qué pecho?',pickNote:'¿Qué quieres anotar?',both2:'Ambas',qtyBtn:'Cantidad',tBottleAt:'Biberón ({x}) a las {t}',eNote:'Escribe la nota.',
-  feeds:'tomas',ofSleep:'de sueño',lastNap:'última siesta',sleepingNap:'durmiendo',sleepTotal:'Sueño total hoy: {d}',pees:'pis',poos:'cacas',longest:'Tramo de sueño más largo: {d}',bottleTotal:'Biberón: {n} ml en total',
+  longOpen:'¿Se olvidó marcar «Se despierta»?',longFix:'Este sueño dura {d}. Comprueba la hora de inicio y la de fin antes de guardar.',feeds:'tomas',ofSleep:'de sueño',lastNap:'última siesta',sleepingNap:'durmiendo',sleepTotal:'Sueño total hoy: {d}',pees:'pis',poos:'cacas',longest:'Tramo de sueño más largo: {d}',bottleTotal:'Biberón: {n} ml en total',
   asleepLeg:'dormido',feedLeg:'toma',sleepCol:'sueño',
   fAll:'Todo',fSleep:'Sueño',fFeed:'Tomas',fDiaper:'Pañales',fOther:'Otros',
   emptyType:'No hay registros de este tipo.',emptyAll:'Aún no hay nada anotado. Pulsa un botón de arriba cuando pase algo.',
@@ -426,12 +427,13 @@ function renderHead(){
   if(cfg.birth){const[y,m,d]=cfg.birth.split('-').map(Number);const days=Math.round((sod(Date.now())-new Date(y,m-1,d).getTime())/864e5);
     if(days>=0)a=days<1?(F?T('bornTodayF'):T('bornToday')):days<60?days+' '+(days===1?T('day'):T('days')):Math.floor(days/7)+' '+T('weeks')}
   $('#age').textContent=a}
+const LONG_SLEEP=8*36e5; // un sueño de más de 8 h seguramente se quedó abierto
 function renderNow(){
   const ev=all();
   const sl=ev.find(e=>e.type==='sleep'&&e.end==null),fd=ev.find(e=>e.type==='feed'&&e.kind!=='bottle'&&e.end==null);
   const lf=ev.find(e=>e.type==='feed'),lb=ev.find(e=>e.type==='feed'&&e.kind==='breast'&&e.side!=='B'),ls=ev.find(e=>e.type==='sleep'&&e.end!=null),ld=ev.find(e=>e.type==='diaper');
   let h='';
-  if(sl)h+=`<div class="run sleep">${I.moon}<div><small>${T('sleepingSince',{t:hm(sl.start)})}</small><b data-run="${sl.start}"></b></div><button class="stop" data-a="wake">${T('wakes')}</button></div>`;
+  if(sl)h+=`<div class="run sleep">${I.moon}<div><small>${sod(sl.start)!==sod(Date.now())?T('sleepingSinceDay',{d:dayLabel(sod(sl.start)).toLowerCase(),t:hm(sl.start)}):T('sleepingSince',{t:hm(sl.start)})}</small><b data-run="${sl.start}"></b>${Date.now()-sl.start>LONG_SLEEP?`<small class="warnline">${T('longOpen')}</small>`:''}</div><button class="stop" data-a="wake">${T('wakes')}</button></div>`;
   if(fd)h+=`<div class="run feed">${I.heart}<div><small>${fd.kind==='pump'?T('pump'):T('breast')} ${SIDE(fd.side)} · ${T('since',{t:hm(fd.start)})}</small><b data-run="${fd.start}"></b></div><button class="stop" data-a="feedstop">${T('finish')}</button></div>`;
   const next=lb?(lb.side==='L'?T('sideR'):T('sideL')):'';
   h+='<div class="tiles">';
@@ -615,7 +617,8 @@ function act(a){
   const ev=all(),now=Date.now();
   const sl=ev.find(e=>e.type==='sleep'&&e.end==null),fd=ev.find(e=>e.type==='feed'&&e.kind!=='bottle'&&e.end==null);
   if(a==='sleep'||a==='wake'){
-    if(sl){upd(sl,{end:now});undoable(T('tWoke',{d:dur(now-sl.start)}),()=>upd(EV[sl.id],{end:null}))}
+    if(sl){if(now-sl.start>LONG_SLEEP){openForm({...sl,end:now},false);setTimeout(()=>{const f=$('#ferr');if(f){f.className='err';f.textContent=T('longFix',{d:dur(now-sl.start)})}},0);return}
+      upd(sl,{end:now});undoable(T('tWoke',{d:dur(now-sl.start)}),()=>upd(EV[sl.id],{end:null}))}
     else if(a==='sleep'){const r=add({type:'sleep',start:now,end:null});undoable(T('tSlept',{t:hm(now)}),()=>delRef(r))}}
   else if(a==='L'||a==='R'){
     if(!cfg.timeFeeds){const r=add({type:'feed',kind:'breast',side:a,start:now,end:now});undoable(T('tFeedAt',{s:SIDE(a),t:hm(now)}),()=>delRef(r));return}

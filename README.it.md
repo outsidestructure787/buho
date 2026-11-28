@@ -22,7 +22,7 @@ Diario del bebè: sonno, poppate e pannolini<br>
 <a href="README.ca.md">Català</a>
 </p>
 
-<p align="center"><b>▶ App: <a href="https://outsidestructure787.github.io/buho/">outsidestructure787.github.io/buho</a></b> · versione 0.5.3</p>
+<p align="center"><b>▶ App: <a href="https://outsidestructure787.github.io/buho/">outsidestructure787.github.io/buho</a></b> · versione 0.5.4</p>
 
 ---
 

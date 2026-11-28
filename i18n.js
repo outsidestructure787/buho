@@ -4,6 +4,8 @@
 window.BUHO_I18N = {
 
 en: {
+  sleepingSinceDay:"Asleep since {d} at {t}",
+  longOpen:"Forgot to tap “Wakes up”?",longFix:"This sleep lasts {d}. Check the start and end times before saving.",
   lastNap:"last nap",sleepingNap:"asleep now",sleepTotal:"Total sleep today: {d}",
   upCheck:"Check for updates",upLatest:"You already have the latest version (v{v})",upNone:"Automatic updates are not available in this browser",upDone:"Búho has been updated to version {v}",
   babyLog:'Baby log',babyLogF:'Baby log',bornToday:'Born today',bornTodayF:'Born today',day:'day',days:'days',weeks:'weeks',
@@ -72,6 +74,8 @@ en: {
 },
 
 ca: {
+  sleepingSinceDay:"Dormint des de {d} a les {t}",
+  longOpen:"T'has oblidat de marcar «Es desperta»?",longFix:"Aquest son dura {d}. Comprova l'hora d'inici i la de fi abans de desar.",
   lastNap:"última migdiada",sleepingNap:"dormint",sleepTotal:"Son total avui: {d}",
   upCheck:"Cercar actualitzacions",upLatest:"Ja tens l'última versió (v{v})",upNone:"Les actualitzacions automàtiques no estan disponibles en aquest navegador",upDone:"Búho s'ha actualitzat a la versió {v}",
   babyLog:'Registre del nadó',babyLogF:'Registre de la nadona',bornToday:'Nascut avui',bornTodayF:'Nascuda avui',day:'dia',days:'dies',weeks:'setmanes',
@@ -140,6 +144,8 @@ ca: {
 },
 
 fr: {
+  sleepingSinceDay:"Endormi depuis {d} à {t}",
+  longOpen:"Oubli de « Se réveille » ?",longFix:"Ce sommeil dure {d}. Vérifiez l'heure de début et de fin avant d'enregistrer.",
   lastNap:"dernière sieste",sleepingNap:"dort",sleepTotal:"Sommeil total aujourd'hui : {d}",
   upCheck:"Rechercher des mises à jour",upLatest:"Vous avez déjà la dernière version (v{v})",upNone:"Les mises à jour automatiques ne sont pas disponibles dans ce navigateur",upDone:"Búho a été mis à jour en version {v}",
   babyLog:'Journal de bébé',babyLogF:'Journal de bébé',bornToday:"Né aujourd'hui",bornTodayF:"Née aujourd'hui",day:'jour',days:'jours',weeks:'semaines',
@@ -208,6 +214,8 @@ fr: {
 },
 
 pt: {
+  sleepingSinceDay:"A dormir desde {d} às {t}",
+  longOpen:"Esqueceu-se de marcar «Acorda»?",longFix:"Este sono dura {d}. Verifique a hora de início e de fim antes de guardar.",
   lastNap:"última sesta",sleepingNap:"a dormir",sleepTotal:"Sono total hoje: {d}",
   upCheck:"Procurar atualizações",upLatest:"Já tem a versão mais recente (v{v})",upNone:"As atualizações automáticas não estão disponíveis neste navegador",upDone:"O Búho foi atualizado para a versão {v}",
   babyLog:'Registo do bebé',babyLogF:'Registo da bebé',bornToday:'Nasceu hoje',bornTodayF:'Nasceu hoje',day:'dia',days:'dias',weeks:'semanas',
@@ -276,6 +284,8 @@ pt: {
 },
 
 it: {
+  sleepingSinceDay:"Dorme da {d} alle {t}",
+  longOpen:"Hai dimenticato «Si sveglia»?",longFix:"Questo sonno dura {d}. Controlla l'ora di inizio e di fine prima di salvare.",
   lastNap:"ultimo pisolino",sleepingNap:"dorme",sleepTotal:"Sonno totale oggi: {d}",
   upCheck:"Cerca aggiornamenti",upLatest:"Hai già l'ultima versione (v{v})",upNone:"Gli aggiornamenti automatici non sono disponibili in questo browser",upDone:"Búho è stato aggiornato alla versione {v}",
   babyLog:'Diario del bebè',babyLogF:'Diario della bebè',bornToday:'Nato oggi',bornTodayF:'Nata oggi',day:'giorno',days:'giorni',weeks:'settimane',
@@ -344,6 +354,8 @@ it: {
 },
 
 de: {
+  sleepingSinceDay:"Schläft seit {d} um {t}",
+  longOpen:"„Wacht auf“ vergessen?",longFix:"Dieser Schlaf dauert {d}. Prüfe Beginn und Ende vor dem Speichern.",
   lastNap:"letztes Nickerchen",sleepingNap:"schläft",sleepTotal:"Schlaf heute insgesamt: {d}",
   upCheck:"Nach Updates suchen",upLatest:"Du hast schon die neueste Version (v{v})",upNone:"Automatische Updates sind in diesem Browser nicht verfügbar",upDone:"Búho wurde auf Version {v} aktualisiert",
   babyLog:'Baby-Tagebuch',babyLogF:'Baby-Tagebuch',bornToday:'Heute geboren',bornTodayF:'Heute geboren',day:'Tag',days:'Tage',weeks:'Wochen',
