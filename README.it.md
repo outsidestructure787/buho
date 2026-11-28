@@ -18,10 +18,11 @@ Diario del bebè: sonno, poppate e pannolini<br>
 <a href="README.id.md">Bahasa Indonesia</a> ·
 <a href="README.ru.md">Русский</a> ·
 <a href="README.fr.md">Français</a> ·
-<b>Italiano</b>
+<b>Italiano</b> ·
+<a href="README.ca.md">Català</a>
 </p>
 
-<p align="center"><b>▶ App: <a href="https://outsidestructure787.github.io/buho/">outsidestructure787.github.io/buho</a></b> · versione 0.5.2</p>
+<p align="center"><b>▶ App: <a href="https://outsidestructure787.github.io/buho/">outsidestructure787.github.io/buho</a></b> · versione 0.5.3</p>
 
 ---
 

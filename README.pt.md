@@ -18,10 +18,11 @@ Registro do bebê: sono, mamadas e fraldas<br>
 <a href="README.id.md">Bahasa Indonesia</a> ·
 <a href="README.ru.md">Русский</a> ·
 <a href="README.fr.md">Français</a> ·
-<a href="README.it.md">Italiano</a>
+<a href="README.it.md">Italiano</a> ·
+<a href="README.ca.md">Català</a>
 </p>
 
-<p align="center"><b>▶ App: <a href="https://outsidestructure787.github.io/buho/">outsidestructure787.github.io/buho</a></b> · versão 0.5.2</p>
+<p align="center"><b>▶ App: <a href="https://outsidestructure787.github.io/buho/">outsidestructure787.github.io/buho</a></b> · versão 0.5.3</p>
 
 ---
 

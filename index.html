@@ -208,7 +208,7 @@ input,select,textarea{display:block;width:100%;margin-top:5px;font:inherit;font-
 <script>
 'use strict';
 {
-const VERSION='0.5.2';
+const VERSION='0.5.3';
 
 /* ================= Textos (i18n) =================
    Para traducir la app basta con añadir otro diccionario con las mismas claves.
@@ -229,7 +229,7 @@ const STR={es:{
   lastFeed:'Última toma',now:'Ahora',at:'a las {t}',next:'Toca: {s}',asleep:'Dormido',awake:'Despierto',lastDiaper:'Último pañal',
   btnSleep:'Se duerme',btnWake:'Se despierta',btnL:'Pecho izq.',btnR:'Pecho der.',btnFeed:'Lactancia',btnDiaper:'Pañal',btnNotes:'Anotaciones',btnPast:'Registrar algo pasado',
   endL:'Terminar izq.',endR:'Terminar der.',inProgress:'{s} · en curso',pickMilk:'¿Qué leche?',pickDiaper:'¿Qué hay en el pañal?',pickFeed:'¿Qué pecho?',pickNote:'¿Qué quieres anotar?',both2:'Ambas',qtyBtn:'Cantidad',tBottleAt:'Biberón ({x}) a las {t}',eNote:'Escribe la nota.',
-  feeds:'tomas',ofSleep:'de sueño',pees:'pis',poos:'cacas',longest:'Tramo de sueño más largo: {d}',bottleTotal:'Biberón: {n} ml en total',
+  feeds:'tomas',ofSleep:'de sueño',lastNap:'última siesta',sleepingNap:'durmiendo',sleepTotal:'Sueño total hoy: {d}',pees:'pis',poos:'cacas',longest:'Tramo de sueño más largo: {d}',bottleTotal:'Biberón: {n} ml en total',
   asleepLeg:'dormido',feedLeg:'toma',sleepCol:'sueño',
   fAll:'Todo',fSleep:'Sueño',fFeed:'Tomas',fDiaper:'Pañales',fOther:'Otros',
   emptyType:'No hay registros de este tipo.',emptyAll:'Aún no hay nada anotado. Pulsa un botón de arriba cuando pase algo.',
@@ -445,23 +445,27 @@ function renderNow(){
   h+=`<button class="act big" style="--c:var(--po)" data-a="diaperMenu"><span class="dbl" style="color:var(--pe)">${I.drop}<i style="color:var(--po);display:flex">${I.poo}</i></span><span>${T('btnDiaper')}</span></button>`;
   h+=`<button class="act full" style="--c:var(--ot)" data-a="notesMenu">${I.pen}<span>${T('btnNotes')}</span></button>`;
   $('#acts').innerHTML=h+'</div>'}
+/* Suma de tiempo dormido entre a y b sin contar dos veces los tramos que se solapan. */
+function sleepUnion(list,a,b,now){const iv=list.map(e=>[Math.max(e.start,a),Math.min(e.end??now,b)]).filter(x=>x[1]>x[0]).sort((x,y)=>x[0]-y[0]);
+  let t=0,cs=-1,ce=-1;for(const[s0,e0]of iv){if(s0>ce){if(ce>cs)t+=ce-cs;cs=s0;ce=e0}else ce=Math.max(ce,e0)}if(ce>cs)t+=ce-cs;return t}
 function overlap(e,a,b,now){return Math.max(0,Math.min(e.end??now,b)-Math.max(e.start,a))}
 function renderSum(){
   const ev=all(),now=Date.now(),a=sod(now),b=addDays(a,1),td=ev.filter(e=>e.start>=a&&e.start<b);
   const sleeps=ev.filter(e=>e.type==='sleep'&&e.start<b&&(e.end??now)>a);
-  const st=sleeps.reduce((s,e)=>s+overlap(e,a,b,now),0);
+  const st=sleepUnion(sleeps,a,b,now);
   const longest=sleeps.reduce((m,e)=>Math.max(m,(e.end??now)-e.start),0);
+  const ls=ev.find(e=>e.type==='sleep'),nap=ls?(ls.end??now)-ls.start:0;
   const feeds=td.filter(e=>e.type==='feed'),ml=feeds.reduce((s,e)=>s+(e.kind==='bottle'&&e.ml?+e.ml:0),0);
   const pee=td.filter(e=>e.type==='diaper'&&e.pee).length,poo=td.filter(e=>e.type==='diaper'&&e.poo).length;
-  $('#sum').innerHTML=`<div class="sum"><div style="--c:var(--fd)"><b>${feeds.length}</b><small>${T('feeds')}</small></div><div style="--c:var(--sl)"><b>${st?dur(st,true):'0m'}</b><small>${T('ofSleep')}</small></div><div style="--c:var(--pe)"><b>${pee}</b><small>${T('pees')}</small></div><div style="--c:var(--po)"><b>${poo}</b><small>${T('poos')}</small></div></div>`+
-    (longest||ml?`<p class="note">${longest?T('longest',{d:dur(longest)}):''}${longest&&ml?' · ':''}${ml?T('bottleTotal',{n:ml}):''}</p>`:'')}
+  $('#sum').innerHTML=`<div class="sum"><div style="--c:var(--fd)"><b>${feeds.length}</b><small>${T('feeds')}</small></div><div style="--c:var(--sl)"><b ${ls&&ls.end==null?`data-ago="${ls.start}"`:''}>${nap?dur(nap,true):'—'}</b><small>${ls&&ls.end==null?T('sleepingNap'):T('lastNap')}</small></div><div style="--c:var(--pe)"><b>${pee}</b><small>${T('pees')}</small></div><div style="--c:var(--po)"><b>${poo}</b><small>${T('poos')}</small></div></div>`+
+    (st||ml?`<p class="note">${[st?T('sleepTotal',{d:dur(st)}):'',longest?T('longest',{d:dur(longest)}):'',ml?T('bottleTotal',{n:ml}):''].filter(Boolean).join(' · ')}</p>`:'')}
 function renderTl(){
   const ev=all(),now=Date.now(),t0=sod(now);let h='';
   for(let i=0;i<7;i++){const a=addDays(t0,-i),b=addDays(a,1),sp=b-a,pc=x=>((x-a)/sp*100).toFixed(2)+'%';
     const sl=ev.filter(e=>e.type==='sleep'&&e.start<b&&(e.end??now)>a);
     const segs=sl.map(e=>{const s=Math.max(e.start,a),en=Math.min(e.end??now,b);return`<i class="sg" style="left:${pc(s)};width:${Math.max(.4,(en-s)/sp*100).toFixed(2)}%"></i>`}).join('');
     const mks=ev.filter(e=>(e.type==='feed'||e.type==='diaper')&&e.start>=a&&e.start<b).map(e=>`<i class="mk ${e.type==='feed'?'f':'d'}" style="left:${pc(e.start)};--c:var(${colOf(e)})"></i>`).join('');
-    const tot=sl.reduce((s,e)=>s+overlap(e,a,b,now),0);
+    const tot=sleepUnion(sl,a,b,now);
     h+=`<div class="row"><span class="dl">${dayLabel(a)}</span><div class="bar">${segs}${mks}${i===0?`<i class="nowl" style="left:${pc(now)}"></i>`:''}</div><span class="st">${tot?dur(tot,true):'—'}</span></div>`}
   h+=`<div class="row"><span></span><div class="axl"><span>0h</span><span>6h</span><span>12h</span><span>18h</span><span>24h</span></div><span class="st">${T('sleepCol')}</span></div>`;
   h+=`<div class="leg"><span class="s" style="--c:var(--sl)">${T('asleepLeg')}</span><span style="--c:var(--fd)">${T('feedLeg')}</span><span style="--c:var(--pe)">${T('pee').toLowerCase()}</span><span style="--c:var(--po)">${T('poo').toLowerCase()}</span></div>`;
