@@ -22,7 +22,7 @@ Journal de bébé : sommeil, tétées et couches<br>
 <a href="README.ca.md">Català</a>
 </p>
 
-<p align="center"><b>▶ App: <a href="https://outsidestructure787.github.io/buho/">outsidestructure787.github.io/buho</a></b> · version 0.5.4</p>
+<p align="center"><b>▶ App: <a href="https://outsidestructure787.github.io/buho/">outsidestructure787.github.io/buho</a></b> · version 0.5.5</p>
 
 ---
 

@@ -22,7 +22,7 @@ Baby-Tagebuch: Schlaf, Mahlzeiten und Windeln<br>
 <a href="README.ca.md">Català</a>
 </p>
 
-<p align="center"><b>▶ App: <a href="https://outsidestructure787.github.io/buho/">outsidestructure787.github.io/buho</a></b> · Version 0.5.4</p>
+<p align="center"><b>▶ App: <a href="https://outsidestructure787.github.io/buho/">outsidestructure787.github.io/buho</a></b> · Version 0.5.5</p>
 
 ---
 

@@ -22,7 +22,7 @@ Registre del nadó: son, preses i bolquers<br>
 <b>Català</b>
 </p>
 
-<p align="center"><b>▶ App: <a href="https://outsidestructure787.github.io/buho/">outsidestructure787.github.io/buho</a></b> · versió 0.5.4</p>
+<p align="center"><b>▶ App: <a href="https://outsidestructure787.github.io/buho/">outsidestructure787.github.io/buho</a></b> · versió 0.5.5</p>
 
 ---
 

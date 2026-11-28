@@ -4,6 +4,7 @@
 window.BUHO_I18N = {
 
 en: {
+  eEndFuture:"The end time can't be in the future. Check the day.",eTooLong:"It lasts more than 24 hours. Check the start and end days.",
   sleepingSinceDay:"Asleep since {d} at {t}",
   longOpen:"Forgot to tap “Wakes up”?",longFix:"This sleep lasts {d}. Check the start and end times before saving.",
   lastNap:"last nap",sleepingNap:"asleep now",sleepTotal:"Total sleep today: {d}",
@@ -74,6 +75,7 @@ en: {
 },
 
 ca: {
+  eEndFuture:"L'hora de fi no pot ser en el futur. Revisa el dia.",eTooLong:"Dura més de 24 hores. Revisa el dia d'inici i el de fi.",
   sleepingSinceDay:"Dormint des de {d} a les {t}",
   longOpen:"T'has oblidat de marcar «Es desperta»?",longFix:"Aquest son dura {d}. Comprova l'hora d'inici i la de fi abans de desar.",
   lastNap:"última migdiada",sleepingNap:"dormint",sleepTotal:"Son total avui: {d}",
@@ -144,6 +146,7 @@ ca: {
 },
 
 fr: {
+  eEndFuture:"L'heure de fin ne peut pas être dans le futur. Vérifiez le jour.",eTooLong:"Cela dure plus de 24 heures. Vérifiez le jour de début et de fin.",
   sleepingSinceDay:"Endormi depuis {d} à {t}",
   longOpen:"Oubli de « Se réveille » ?",longFix:"Ce sommeil dure {d}. Vérifiez l'heure de début et de fin avant d'enregistrer.",
   lastNap:"dernière sieste",sleepingNap:"dort",sleepTotal:"Sommeil total aujourd'hui : {d}",
@@ -214,6 +217,7 @@ fr: {
 },
 
 pt: {
+  eEndFuture:"A hora de fim não pode ser no futuro. Verifique o dia.",eTooLong:"Dura mais de 24 horas. Verifique o dia de início e de fim.",
   sleepingSinceDay:"A dormir desde {d} às {t}",
   longOpen:"Esqueceu-se de marcar «Acorda»?",longFix:"Este sono dura {d}. Verifique a hora de início e de fim antes de guardar.",
   lastNap:"última sesta",sleepingNap:"a dormir",sleepTotal:"Sono total hoje: {d}",
@@ -284,6 +288,7 @@ pt: {
 },
 
 it: {
+  eEndFuture:"L'ora di fine non può essere nel futuro. Controlla il giorno.",eTooLong:"Dura più di 24 ore. Controlla il giorno di inizio e di fine.",
   sleepingSinceDay:"Dorme da {d} alle {t}",
   longOpen:"Hai dimenticato «Si sveglia»?",longFix:"Questo sonno dura {d}. Controlla l'ora di inizio e di fine prima di salvare.",
   lastNap:"ultimo pisolino",sleepingNap:"dorme",sleepTotal:"Sonno totale oggi: {d}",
@@ -354,6 +359,7 @@ it: {
 },
 
 de: {
+  eEndFuture:"Das Ende darf nicht in der Zukunft liegen. Prüfe den Tag.",eTooLong:"Das dauert mehr als 24 Stunden. Prüfe Start- und Endtag.",
   sleepingSinceDay:"Schläft seit {d} um {t}",
   longOpen:"„Wacht auf“ vergessen?",longFix:"Dieser Schlaf dauert {d}. Prüfe Beginn und Ende vor dem Speichern.",
   lastNap:"letztes Nickerchen",sleepingNap:"schläft",sleepTotal:"Schlaf heute insgesamt: {d}",

@@ -209,7 +209,7 @@ input,select,textarea{display:block;width:100%;margin-top:5px;font:inherit;font-
 <script>
 'use strict';
 {
-const VERSION='0.5.4';
+const VERSION='0.5.5';
 
 /* ================= Textos (i18n) =================
    Para traducir la app basta con añadir otro diccionario con las mismas claves.
@@ -244,7 +244,7 @@ const STR={es:{
   qty:'Cantidad (ml)',milk:'Leche',mMat:'Materna',mForm:'Fórmula',content:'Contenido',colorLook:'Color o aspecto',noColor:'Sin indicar',
   what:'Qué',value:'Valor ({u})',whichDose:'Cuál y dosis',start:'Inicio',time:'Hora',end:'Fin',endHint:'(vacío = sigue en curso)',note:'Nota',optional:'Opcional',
   save:'Guardar',cancel:'Cancelar',del:'Eliminar',sure:'¿Seguro? Pulsa otra vez',
-  eTime:'Indica la hora.',eFuture:'La hora no puede estar en el futuro.',eEnd:'El fin es anterior al inicio.',eValue:'Escribe el valor.',
+  eTime:'Indica la hora.',eFuture:'La hora no puede estar en el futuro.',eEnd:'El fin es anterior al inicio.',eEndFuture:'La hora de fin no puede estar en el futuro. Revisa el día.',eTooLong:'Dura más de 24 horas. Revisa el día de inicio y el de fin.',eValue:'Escribe el valor.',
   settings:'Ajustes',babyName:'Nombre del bebé',birth:'Fecha de nacimiento',timeFeeds:'Cronometrar las tomas de pecho',timeFeedsHint:'Si lo desactivas, al pulsar Pecho izq. o der. solo se anota la hora de la toma.',
   meName:'¿Quién usa este móvil?',meHint:'Aparece junto a lo que anotes, para saber quién lo apuntó. Por ejemplo: Mamá, Papá, Abuela.',
   syncTitle:'Sincronización con Google Sheets',syncHelp:'Sin configurar, los datos se guardan solo en este móvil. Con una hoja de Google compartida, los móviles se sincronizan cuando hay cobertura. Las instrucciones están en el README del proyecto.',
@@ -676,6 +676,8 @@ function drawForm(){const d=draft,tm=timed(d);let h=`<h2>${isNew?T('newRec'):T('
   $('#sheet').innerHTML=h}
 function validate(d){if(!d.start||isNaN(d.start))return T('eTime');if(d.start>Date.now()+6e4)return T('eFuture');
   if(timed(d)&&d.end!=null&&d.end<d.start)return T('eEnd');
+  if(timed(d)&&d.end!=null&&d.end>Date.now()+6e4)return T('eEndFuture');
+  if(timed(d)&&d.end!=null&&d.end-d.start>24*36e5)return T('eTooLong');
   if(d.type==='other'&&SUBK[d.sub]&&SUBK[d.sub][1]&&(d.value==null||isNaN(d.value)))return T('eValue');if(d.type==='other'&&d.sub==='note'&&!String(d.note||'').trim())return T('eNote');return''}
 function shape(d){const o={type:d.type,start:d.start};if(d.note)o.note=String(d.note).slice(0,500);
   if(d.type==='sleep')o.end=d.end??null;
