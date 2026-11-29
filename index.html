@@ -209,7 +209,7 @@ input,select,textarea{display:block;width:100%;margin-top:5px;font:inherit;font-
 <script>
 'use strict';
 {
-const VERSION='0.5.5';
+const VERSION='0.5.6';
 
 /* ================= Textos (i18n) =================
    Para traducir la app basta con añadir otro diccionario con las mismas claves.
@@ -245,7 +245,7 @@ const STR={es:{
   what:'Qué',value:'Valor ({u})',whichDose:'Cuál y dosis',start:'Inicio',time:'Hora',end:'Fin',endHint:'(vacío = sigue en curso)',note:'Nota',optional:'Opcional',
   save:'Guardar',cancel:'Cancelar',del:'Eliminar',sure:'¿Seguro? Pulsa otra vez',
   eTime:'Indica la hora.',eFuture:'La hora no puede estar en el futuro.',eEnd:'El fin es anterior al inicio.',eEndFuture:'La hora de fin no puede estar en el futuro. Revisa el día.',eTooLong:'Dura más de 24 horas. Revisa el día de inicio y el de fin.',eValue:'Escribe el valor.',
-  settings:'Ajustes',babyName:'Nombre del bebé',birth:'Fecha de nacimiento',timeFeeds:'Cronometrar las tomas de pecho',timeFeedsHint:'Si lo desactivas, al pulsar Pecho izq. o der. solo se anota la hora de la toma.',
+  settings:'Ajustes',babyName:'Nombre del bebé',birth:'Fecha de nacimiento',birthTime:'Hora de nacimiento',hour:'hora',hours:'horas',timeFeeds:'Cronometrar las tomas de pecho',timeFeedsHint:'Si lo desactivas, al pulsar Pecho izq. o der. solo se anota la hora de la toma.',
   meName:'¿Quién usa este móvil?',meHint:'Aparece junto a lo que anotes, para saber quién lo apuntó. Por ejemplo: Mamá, Papá, Abuela.',
   syncTitle:'Sincronización con Google Sheets',syncHelp:'Sin configurar, los datos se guardan solo en este móvil. Con una hoja de Google compartida, los móviles se sincronizan cuando hay cobertura. Las instrucciones están en el README del proyecto.',
   syncUrl:'Dirección de la aplicación web (termina en /exec)',syncKey:'Clave de acceso',pasteLink:'…o pega aquí un enlace de configuración',
@@ -347,14 +347,14 @@ const colOf=e=>e.type==='sleep'?'--sl':e.type==='feed'?'--fd':e.type==='diaper'?
    "pendiente" hasta que la hoja de Google confirma que lo ha recibido. */
 const K={ev:'buho.events',pend:'buho.pending',since:'buho.since',loc:'buho.local',cal:'buho.cal'};
 let EV={},PEND=new Set(),SINCE=0,LOC={me:'',url:'',key:''};
-const CFG0={name:'',birth:'',sex:'',timeFeeds:true,cal:{on:false,id:'primary',q:'',days:30},medsOn:false,meds:[],medsCal:false};
+const CFG0={name:'',birth:'',birthTime:'',sex:'',timeFeeds:true,cal:{on:false,id:'primary',q:'',days:30},medsOn:false,meds:[],medsCal:false};
 let cfg=JSON.parse(JSON.stringify(CFG0)),CAL={at:0,items:[],err:'',name:''};
 let cache=null;
 function readLS(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}}
 function loadLocal(){EV=readLS(K.ev,{})||{};PEND=new Set(readLS(K.pend,[]));SINCE=readLS(K.since,0)||0;LOC={...LOC,...readLS(K.loc,{})};CAL={...CAL,...readLS(K.cal,{})};applyCfg();applyTheme()}
 function persist(){try{localStorage.setItem(K.ev,JSON.stringify(EV));localStorage.setItem(K.pend,JSON.stringify([...PEND]));localStorage.setItem(K.since,JSON.stringify(SINCE));localStorage.setItem(K.loc,JSON.stringify(LOC));return true}
   catch(e){toast(T('tStorage'));return false}}
-function applyCfg(){const c=EV.cfg&&!EV.cfg.del?EV.cfg:{};cfg={name:c.name||'',birth:c.birth||'',sex:c.sex||'',timeFeeds:c.timeFeeds!==false,cal:{...CFG0.cal,...(c.cal||{})},medsOn:!!c.medsOn,meds:Array.isArray(c.meds)?c.meds:[],medsCal:!!c.medsCal}}
+function applyCfg(){const c=EV.cfg&&!EV.cfg.del?EV.cfg:{};cfg={name:c.name||'',birth:c.birth||'',birthTime:c.birthTime||'',sex:c.sex||'',timeFeeds:c.timeFeeds!==false,cal:{...CFG0.cal,...(c.cal||{})},medsOn:!!c.medsOn,meds:Array.isArray(c.meds)?c.meds:[],medsCal:!!c.medsCal}}
 function applyTheme(){const r=document.documentElement,t=LOC.theme||'auto',st=LOC.style||'buho';
   if(t==='auto')r.removeAttribute('data-theme');else r.setAttribute('data-theme',t);
   if(st==='buho')r.removeAttribute('data-style');else r.setAttribute('data-style',st)}
@@ -424,8 +424,12 @@ function render(){renderHead();renderNow();renderMeds();renderVisits();renderSum
 function renderHead(){
   $('#nm').textContent=cfg.name||T('appName');document.title=cfg.name?cfg.name+' · '+T('appName'):T('appName');
   const F=cfg.sex==='f';let a=F?T('babyLogF'):T('babyLog');
-  if(cfg.birth){const[y,m,d]=cfg.birth.split('-').map(Number);const days=Math.round((sod(Date.now())-new Date(y,m-1,d).getTime())/864e5);
-    if(days>=0)a=days<1?(F?T('bornTodayF'):T('bornToday')):days<60?days+' '+(days===1?T('day'):T('days')):Math.floor(days/7)+' '+T('weeks')}
+  if(cfg.birth){const[y,m,d]=cfg.birth.split('-').map(Number);
+    if(cfg.birthTime){const[hh,mi]=cfg.birthTime.split(':').map(Number);const ms=Date.now()-new Date(y,m-1,d,hh||0,mi||0).getTime();
+      if(ms>=0){const h=Math.floor(ms/36e5),days=Math.floor(h/24);
+        a=days<1?h+' '+(h===1?T('hour'):T('hours')):days<60?days+' '+(days===1?T('day'):T('days'))+(days<7&&h%24?' '+(h%24)+' '+T('h'):''):Math.floor(days/7)+' '+T('weeks')}}
+    else{const days=Math.round((sod(Date.now())-new Date(y,m-1,d).getTime())/864e5);
+    if(days>=0)a=days<1?(F?T('bornTodayF'):T('bornToday')):days<60?days+' '+(days===1?T('day'):T('days')):Math.floor(days/7)+' '+T('weeks')}}
   $('#age').textContent=a}
 const LONG_SLEEP=8*36e5; // un sueño de más de 8 h seguramente se quedó abierto
 function renderNow(){
@@ -722,7 +726,7 @@ function openSettings(){mode='settings';$('#ov').classList.remove('center');cons
   $('#sheet').innerHTML=`<h2>${T('settings')}</h2>
   <details class="sec" name="ajustes"><summary>${I.heart}${T('secBaby')}</summary><div>
     <label class="f">${T('babyName')}<input data-c="name" maxlength="40" value="${esc(cfg.name)}"></label>
-    <label class="f">${T('birth')}<input type="date" data-c="birth" value="${esc(cfg.birth)}"></label>
+    <div class="two"><label class="f">${T('birth')}<input type="date" data-c="birth" value="${esc(cfg.birth)}"></label><label class="f">${T('birthTime')}<input type="time" data-c="birthTime" value="${esc(cfg.birthTime)}"></label></div>
     <div class="f">${T('sex')}<div class="seg" data-grp="sex">${sel('sex','m',cfg.sex,T('boy'))}${sel('sex','f',cfg.sex,T('girl'))}${sel('sex','',cfg.sex,T('unset'))}</div></div>
   </div></details>
   <details class="sec" name="ajustes"><summary>${I.cal}${T('secCal')}</summary><div>
@@ -789,14 +793,14 @@ $('#sheet').addEventListener('toggle',e=>{const d=e.target;if(d.matches&&d.match
 const grp=k=>{const b=document.querySelector(`[data-grp=${k}] .sel`);return b?b.dataset.v:''};
 async function settingsClick(s,b){
   if(s==='ssave'){
-    const n={name:$('[data-c=name]').value.trim().slice(0,40),birth:$('[data-c=birth]').value,sex:grp('sex'),timeFeeds:$('[data-c=timeFeeds]').checked,
+    const n={name:$('[data-c=name]').value.trim().slice(0,40),birth:$('[data-c=birth]').value,birthTime:$('[data-c=birthTime]').value,sex:grp('sex'),timeFeeds:$('[data-c=timeFeeds]').checked,
       cal:{on:$('[data-c=calOn]').checked,id:$('[data-c=calId]').value.trim()||'primary',q:$('[data-c=calQ]').value.trim().slice(0,200),days:Math.min(180,Math.max(1,+$('[data-c=calDays]').value||30))},
       medsOn:$('[data-c=medsOn]').checked,meds:readMeds(),medsCal:$('[data-c=medsCal]').checked};
     LOC.me=$('[data-c=me]').value.trim().slice(0,24);LOC.wake=$('[data-c=wake]').checked;['showWeek','showGrowth','showLog'].forEach(k=>LOC[k]=$('[data-c='+k+']').checked);
     const newLang=$('[data-c=lang]').value;if(newLang!==(LOC.lang||'auto')){LOC.lang=newLang;setLang()}LOC.theme=grp('theme')||'auto';LOC.style=grp('style')||'buho';applyTheme();
     const calChanged=JSON.stringify(n.cal)!==JSON.stringify(cfg.cal);
     closeSheet();
-    const c=EV.cfg,cur={name:cfg.name,birth:cfg.birth,sex:cfg.sex,timeFeeds:cfg.timeFeeds,cal:cfg.cal,medsOn:cfg.medsOn,meds:cfg.meds,medsCal:cfg.medsCal};
+    const c=EV.cfg,cur={name:cfg.name,birth:cfg.birth,birthTime:cfg.birthTime,sex:cfg.sex,timeFeeds:cfg.timeFeeds,cal:cfg.cal,medsOn:cfg.medsOn,meds:cfg.meds,medsCal:cfg.medsCal};
     if(!c||c.del||JSON.stringify(cur)!==JSON.stringify(n)){const now=Date.now();EV.cfg={id:'cfg',type:'config',...n,start:now,u:Math.max(now,(c?.u||0)+1)};if(calChanged){CAL={at:0,items:[],err:'',name:''};saveCal();calForce=true}changed('cfg')}else{persist();render()}
     if(n.cal.on&&(!LOC.url||!LOC.key))setTimeout(()=>toast(T('calNeedSync')),400);else toast(T('tSettings'));return}
   if(s==='test'){
